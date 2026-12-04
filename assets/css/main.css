@@ -167,24 +167,54 @@ h6 {
   color: var(--heading-color);
 }
 
-.header .header-social-links {
-  padding-right: 15px;
+.header .header-cta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-left: 24px;
 }
 
-.header .header-social-links a {
-  color: color-mix(in srgb, var(--default-color), transparent 40%);
-  padding-left: 6px;
-  display: inline-block;
-  transition: 0.3s;
+.header .btn-get-started {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  color: #fff;
+  background: var(--accent-color);
+  border: 1px solid var(--accent-color);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color .25s ease, border-color .25s ease,
+    box-shadow .25s ease, transform .25s ease;
+}
+
+.header .btn-get-started i {
   font-size: 16px;
+  transition: transform .25s ease;
 }
 
-.header .header-social-links a:hover {
-  color: var(--accent-color);
+.header .btn-get-started:hover {
+  color: #fff;
+  background: color-mix(in srgb, var(--accent-color), #000 12%);
+  border-color: color-mix(in srgb, var(--accent-color), #000 12%);
+  box-shadow: 0 7px 22px color-mix(in srgb, var(--accent-color), transparent 72%);
+  transform: translateY(-2px);
 }
 
-.header .header-social-links a i {
-  line-height: 0px;
+.header .btn-get-started:hover i {
+  transform: translate(3px, -3px);
+}
+
+.header .btn-get-started:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 4px;
 }
 
 @media (max-width: 1200px) {
@@ -192,8 +222,10 @@ h6 {
     order: 1;
   }
 
-  .header .header-social-links {
+  .header .header-cta {
     order: 2;
+    margin-left: auto;
+    margin-right: 18px;
   }
 
   .header .navmenu {
@@ -3131,4 +3163,18 @@ section,
 @media (max-width: 575px) {
   .contact .contact-profile-links { gap: 10px; margin-top: 20px; }
   .contact .contact-profile-link { min-width: min(100%, 145px); padding: 10px 12px; }
+}
+
+
+@media (max-width: 575px) {
+  .header .header-cta { margin-right: 12px; }
+  .header .btn-get-started {
+    min-height: 40px;
+    padding: 0 12px;
+    gap: 6px;
+    font-size: 10px;
+    letter-spacing: .6px;
+    border-radius: 7px;
+  }
+  .header .btn-get-started i { font-size: 13px; }
 }
