@@ -3244,6 +3244,18 @@ section,
 
 .contact .contact-form-container {
   width: 100%;
+  max-width: none;
+  margin-inline: auto;
+  padding-left: clamp(16px, 4vw, 64px);
+  padding-right: clamp(16px, 4vw, 64px);
+  box-sizing: border-box;
+}
+
+.contact .contact-form-container .contact-wrapper,
+.contact .contact-form-container .form-container {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
 }
 
 .contact .form-container {
