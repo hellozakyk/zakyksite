@@ -96,11 +96,11 @@
    */
   function aosInit() {
     AOS.init({
-      duration: 700,
+      duration: 420,
       easing: 'ease-out-cubic',
       once: true,
       mirror: false,
-      offset: 70,
+      offset: 90,
       anchorPlacement: 'top-bottom'
     });
   }
