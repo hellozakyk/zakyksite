@@ -96,10 +96,12 @@
    */
   function aosInit() {
     AOS.init({
-      duration: 600,
-      easing: 'ease-in-out',
+      duration: 420,
+      easing: 'ease-out-cubic',
       once: true,
-      mirror: false
+      mirror: false,
+      offset: 90,
+      anchorPlacement: 'top-bottom'
     });
   }
   window.addEventListener('load', aosInit);
