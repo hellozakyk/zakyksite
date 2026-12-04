@@ -92,68 +92,11 @@
   document.addEventListener('scroll', toggleScrollTop);
 
   /**
-   * Progressive staggered reveal for repeated content groups.
-   * AOS remains responsible for the existing section-level animations.
-   */
-  function initStaggeredReveal() {
-    const groups = [
-      '.services-container .row',
-      '.features-list',
-      '.process-container',
-      '.portfolio-grid',
-      '#pricing .row',
-      '.faq-wrapper',
-      '.contact-wrapper'
-    ];
-
-    const targets = new Set();
-    groups.forEach(selector => {
-      document.querySelectorAll(selector).forEach(group => {
-        Array.from(group.children).forEach(child => {
-          if (child.matches('.swiper-slide, script')) return;
-          targets.add(child);
-        });
-      });
-    });
-
-    const items = Array.from(targets);
-    if (!items.length) return;
-
-    if (!('IntersectionObserver' in window) ||
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      items.forEach(item => item.classList.add('reveal-visible'));
-      return;
-    }
-
-    items.forEach((item, index) => {
-      item.classList.add('reveal-item');
-      item.style.setProperty('--reveal-delay', `${Math.min(index % 6, 5) * 85}ms`);
-    });
-
-    document.body.classList.add('reveal-ready');
-
-    const observer = new IntersectionObserver((entries, currentObserver) => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('reveal-visible');
-        currentObserver.unobserve(entry.target);
-      });
-    }, {
-      threshold: 0.12,
-      rootMargin: '0px 0px -45px 0px'
-    });
-
-    items.forEach(item => observer.observe(item));
-  }
-
-  window.addEventListener('DOMContentLoaded', initStaggeredReveal);
-
-  /**
    * Animation on scroll function and init
    */
   function aosInit() {
     AOS.init({
-      duration: 680,
+      duration: 700,
       easing: 'ease-out-cubic',
       once: true,
       mirror: false,
