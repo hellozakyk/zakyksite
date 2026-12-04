@@ -1,131 +1,357 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070708">
   <title>Project Inquiry | ZakyK</title>
   <meta name="description" content="Prepare a project inquiry for ZakyK's creative and digital services.">
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://zakyk.my.id/starter-page.html">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --page: #070708;
+      --surface: #101113;
+      --surface-raised: #151719;
+      --surface-soft: #1b1e20;
+      --border: rgba(255,255,255,.09);
+      --border-strong: rgba(255,255,255,.16);
+      --text: #f7f8f8;
+      --muted: #a1a7a7;
+      --accent: #008870;
+      --accent-bright: #00a88a;
+      --accent-soft: rgba(0,136,112,.14);
+      --radius: 18px;
+      --ease: cubic-bezier(.22,1,.36,1);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(0,136,112,.13), transparent 34rem),
+        radial-gradient(ellipse at 100% 38%, rgba(0,136,112,.07), transparent 30rem),
+        var(--page);
+      font-family: Inter, system-ui, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    .site-header {
+      position: sticky; top: 0; z-index: 20;
+      border-bottom: 1px solid var(--border);
+      background: rgba(7,7,8,.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .header-inner {
+      width: min(1160px, calc(100% - 48px));
+      min-height: 76px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-family: Montserrat, sans-serif; font-weight: 800; letter-spacing: -.04em; font-size: 22px; }
+    .brand-mark { width: 10px; height: 10px; border-radius: 3px; background: var(--accent-bright); box-shadow: 0 0 18px rgba(0,168,138,.5); transform: rotate(45deg); }
+    .header-note { color: var(--muted); font-size: 12px; letter-spacing: .13em; text-transform: uppercase; }
+    .page-shell { width: min(1160px, calc(100% - 48px)); margin: 0 auto; padding: 66px 0 88px; }
+    .intro { max-width: 760px; margin-bottom: 42px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 16px; color: #75cbb9; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--accent-bright); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: Montserrat, Inter, sans-serif; }
+    h1 { max-width: 700px; margin-bottom: 16px; font-size: clamp(34px, 5vw, 54px); line-height: 1.08; letter-spacing: -.055em; }
+    h1 span { color: #75cbb9; }
+    .intro-copy { max-width: 620px; margin-bottom: 0; color: var(--muted); font-size: 15px; line-height: 1.8; }
+    .workspace { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(300px, .9fr); gap: 24px; align-items: start; }
+    .form-column { display: grid; gap: 16px; }
+    .panel, .summary-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(22,25,26,.96), rgba(13,15,16,.96));
+      box-shadow: 0 18px 55px rgba(0,0,0,.16);
+    }
+    .panel { padding: 26px; }
+    .panel-heading { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 22px; }
+    .step-number { flex: 0 0 34px; width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid rgba(0,168,138,.35); border-radius: 10px; background: var(--accent-soft); color: #8ce0d0; font-size: 12px; font-weight: 700; }
+    .panel-heading h2 { margin: 2px 0 5px; font-size: 16px; letter-spacing: -.02em; }
+    .panel-heading p { margin: 0; color: var(--muted); font-size: 12px; }
+    .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+    .field { display: grid; gap: 8px; min-width: 0; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { color: #d8dddd; font-size: 12px; font-weight: 600; }
+    .field input, .field textarea {
+      width: 100%; min-width: 0; border: 1px solid var(--border-strong); border-radius: 11px;
+      outline: none; background: rgba(255,255,255,.035); color: var(--text);
+      padding: 13px 14px; font-size: 13px;
+      transition: border-color .25s var(--ease), background .25s var(--ease), box-shadow .25s var(--ease);
+    }
+    .field textarea { min-height: 116px; resize: vertical; }
+    .field input::placeholder, .field textarea::placeholder { color: #727a7a; }
+    .field input:focus, .field textarea:focus { border-color: rgba(0,168,138,.75); background: rgba(0,136,112,.055); box-shadow: 0 0 0 3px rgba(0,136,112,.12); }
+    .choice-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; }
+    .choice {
+      min-height: 48px; padding: 10px 8px; border: 1px solid var(--border-strong); border-radius: 11px;
+      background: rgba(255,255,255,.025); color: #c8cece; font-size: 12px; font-weight: 600;
+      transition: transform .25s var(--ease), border-color .25s var(--ease), background .25s var(--ease), color .25s var(--ease);
+    }
+    .choice:hover { transform: translateY(-2px); border-color: rgba(0,168,138,.55); color: #fff; }
+    .choice[aria-pressed="true"] { border-color: var(--accent-bright); background: var(--accent-soft); color: #9be4d5; box-shadow: inset 0 0 0 1px rgba(0,168,138,.12); }
+    .summary-wrap { position: sticky; top: 100px; }
+    .summary-card { padding: 25px; }
+    .summary-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .summary-top h2 { margin: 0; font-size: 17px; letter-spacing: -.03em; }
+    .secure-label { color: #83cdbd; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .package-list { display: grid; gap: 9px; margin-bottom: 22px; }
+    .price-option {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 15px; border: 1px solid var(--border); border-radius: 12px;
+      background: rgba(255,255,255,.025); color: #d6dddd; text-align: left;
+      transition: border-color .25s var(--ease), background .25s var(--ease), transform .25s var(--ease);
+    }
+    .price-option:hover { transform: translateY(-1px); border-color: var(--border-strong); }
+    .price-option[aria-pressed="true"] { border-color: var(--accent-bright); background: var(--accent-soft); }
+    .package-name { display: grid; gap: 2px; font-size: 13px; font-weight: 700; }
+    .package-name small { color: var(--muted); font-size: 10px; font-weight: 400; }
+    .package-price { font-family: Montserrat, sans-serif; font-size: 15px; font-weight: 700; }
+    .summary-divider { height: 1px; margin: 20px 0; background: var(--border); }
+    .summary-lines { display: grid; gap: 13px; }
+    .summary-line { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; color: var(--muted); font-size: 12px; }
+    .summary-line strong { max-width: 58%; color: #e6ebeb; font-size: 12px; font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+    .total-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 20px 0; }
+    .total-line span:first-child { color: var(--muted); font-size: 13px; }
+    .total-price { color: #fff; font-family: Montserrat, sans-serif; font-size: 27px; font-weight: 800; letter-spacing: -.04em; }
+    .submit-button {
+      width: 100%; min-height: 52px; display: flex; align-items: center; justify-content: center; gap: 10px;
+      border: 1px solid var(--accent); border-radius: 11px; background: var(--accent); color: #fff;
+      font-size: 12px; font-weight: 700; letter-spacing: .04em;
+      transition: transform .25s var(--ease), background .25s var(--ease), box-shadow .25s var(--ease);
+    }
+    .submit-button:hover { transform: translateY(-2px); background: #009b80; box-shadow: 0 10px 26px rgba(0,136,112,.22); }
+    .submit-button:focus-visible, .choice:focus-visible, .price-option:focus-visible { outline: 2px solid #75cbb9; outline-offset: 3px; }
+    .summary-note { margin: 13px 0 0; color: #7e8787; font-size: 10px; line-height: 1.6; text-align: center; }
+    .site-footer { display: flex; justify-content: space-between; gap: 20px; margin-top: 46px; padding-top: 22px; border-top: 1px solid var(--border); color: #788080; font-size: 11px; }
+    .site-footer a { color: #a9b2b2; transition: color .2s ease; }
+    .site-footer a:hover { color: #75cbb9; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 900px) {
+      .workspace { grid-template-columns: minmax(0,1fr); }
+      .summary-wrap { position: static; }
+      .summary-card { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+      .summary-top, .package-list { grid-column: 1 / -1; }
+      .summary-card > h3, .summary-card > .summary-lines, .summary-card > .summary-divider, .summary-card > .total-line, .summary-card > .submit-button, .summary-card > .summary-note { grid-column: 1 / -1; }
+    }
+    @media (max-width: 600px) {
+      .header-inner, .page-shell { width: min(100% - 32px, 1160px); }
+      .header-inner { min-height: 66px; }
+      .header-note { font-size: 9px; letter-spacing: .08em; }
+      .page-shell { padding: 46px 0 58px; }
+      .intro { margin-bottom: 28px; }
+      h1 { font-size: clamp(32px, 10vw, 43px); }
+      .intro-copy { font-size: 13px; }
+      .panel, .summary-card { padding: 20px; border-radius: 15px; }
+      .field-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .choice-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .summary-card { display: block; }
+      .site-footer { flex-direction: column; gap: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
 </head>
-<body class="bg-[#0B0B0C] text-white min-h-screen">
-
-  <!-- Top Bar -->
-  <header class="border-b border-neutral-800">
-    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-      <h1 class="text-xl font-semibold tracking-tight">Customize Your Order</h1>
-      <span class="text-sm text-neutral-400">Package: <strong class="text-white">Premium</strong></span>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="ZakyK home"><span class="brand-mark" aria-hidden="true"></span><span>ZakyK</span></a>
+      <span class="header-note">Project inquiry · Premium experience</span>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-6 py-10 grid grid-cols-1 lg:grid-cols-3 gap-10">
-
-    <!-- Left: Form -->
-    <section class="lg:col-span-2 space-y-10">
-
-      <!-- Step 1 -->
-      <div class="bg-neutral-900/60 border border-neutral-800 rounded-2xl p-6">
-        <h2 class="text-lg font-semibold mb-4">1. Brand Details</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <input class="bg-neutral-800 rounded-xl p-3 focus:outline-none" placeholder="Brand name" />
-          <input class="bg-neutral-800 rounded-xl p-3 focus:outline-none" placeholder="Slogan (optional)" />
-        </div>
-      </div>
-
-      <!-- Step 2 -->
-      <div class="bg-neutral-900/60 border border-neutral-800 rounded-2xl p-6">
-        <h2 class="text-lg font-semibold mb-4">2. Industry</h2>
-        <input class="bg-neutral-800 rounded-xl p-3 w-full focus:outline-none" placeholder="e.g. Technology, Fashion, Food" />
-      </div>
-
-      <!-- Step 3 -->
-      <div class="bg-neutral-900/60 border border-neutral-800 rounded-2xl p-6">
-        <h2 class="text-lg font-semibold mb-4">3. Style Direction</h2>
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-          <button class="option">Minimal</button>
-          <button class="option">Modern</button>
-          <button class="option">Bold</button>
-          <button class="option">Luxury</button>
-        </div>
-      </div>
-
-      <!-- Step 4 -->
-      <div class="bg-neutral-900/60 border border-neutral-800 rounded-2xl p-6">
-        <h2 class="text-lg font-semibold mb-4">4. Color Preferences</h2>
-        <input class="bg-neutral-800 rounded-xl p-3 w-full focus:outline-none" placeholder="Black, White, Gold, etc." />
-      </div>
-
-      <!-- Step 5 -->
-      <div class="bg-neutral-900/60 border border-neutral-800 rounded-2xl p-6">
-        <h2 class="text-lg font-semibold mb-4">5. Additional Notes</h2>
-        <textarea rows="4" class="bg-neutral-800 rounded-xl p-3 w-full focus:outline-none" placeholder="Anything we should know?"></textarea>
-      </div>
-
+  <main class="page-shell">
+    <section class="intro reveal">
+      <div class="eyebrow">Let's build something meaningful</div>
+      <h1>Make your next idea <span>stand out.</span></h1>
+      <p class="intro-copy">Share a few details about your brand and creative direction. I'll use your brief to better understand the project and its needs.</p>
     </section>
 
-    <!-- Right: Summary -->
-    <aside class="bg-neutral-900/60 border border-neutral-800 rounded-2xl p-6 h-fit sticky top-10">
-      <!-- Pricing Options -->
-      <div class="mb-6">
-        <h3 class="text-lg font-semibold mb-3">Choose Package</h3>
-        <div class="space-y-3">
-          <button data-price="55" class="price-option w-full flex justify-between items-center bg-neutral-800 rounded-xl px-4 py-3 text-sm">
-            <span>Starter</span><span>$55</span>
-          </button>
-          <button data-price="120" class="price-option w-full flex justify-between items-center bg-neutral-800 rounded-xl px-4 py-3 text-sm">
-            <span>Standard</span><span>$120</span>
-          </button>
-          <button data-price="250" class="price-option w-full flex justify-between items-center bg-neutral-800 rounded-xl px-4 py-3 text-sm ring ring-white">
-            <span>Premium</span><span>$250</span>
-          </button>
+    <div class="workspace">
+      <section class="form-column" aria-label="Project details">
+        <section class="panel reveal">
+          <div class="panel-heading">
+            <span class="step-number">01</span>
+            <div><h2>Brand details</h2><p>Start with the essentials of your project.</p></div>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="brandName">Brand or business name</label>
+              <input id="brandName" name="brandName" type="text" placeholder="e.g. Northstar Studio" autocomplete="organization">
+            </div>
+            <div class="field">
+              <label for="slogan">Slogan <span style="color:#7e8787;font-weight:400">(optional)</span></label>
+              <input id="slogan" name="slogan" type="text" placeholder="Your brand tagline">
+            </div>
+          </div>
+        </section>
+
+        <section class="panel reveal">
+          <div class="panel-heading">
+            <span class="step-number">02</span>
+            <div><h2>Industry</h2><p>What space does your brand operate in?</p></div>
+          </div>
+          <div class="field">
+            <label for="industry">Industry or business category</label>
+            <input id="industry" name="industry" type="text" placeholder="e.g. Technology, Fashion, Food & Beverage">
+          </div>
+        </section>
+
+        <section class="panel reveal">
+          <div class="panel-heading">
+            <span class="step-number">03</span>
+            <div><h2>Style direction</h2><p>Choose the visual direction that feels closest to your vision.</p></div>
+          </div>
+          <div class="choice-grid" role="group" aria-label="Style direction">
+            <button class="choice" type="button" aria-pressed="true">Minimal</button>
+            <button class="choice" type="button" aria-pressed="false">Modern</button>
+            <button class="choice" type="button" aria-pressed="false">Bold</button>
+            <button class="choice" type="button" aria-pressed="false">Luxury</button>
+          </div>
+        </section>
+
+        <section class="panel reveal">
+          <div class="panel-heading">
+            <span class="step-number">04</span>
+            <div><h2>Color preferences</h2><p>Let me know which colors should guide the identity.</p></div>
+          </div>
+          <div class="field">
+            <label for="colors">Preferred colors</label>
+            <input id="colors" name="colors" type="text" placeholder="e.g. Forest green, warm white, charcoal">
+          </div>
+        </section>
+
+        <section class="panel reveal">
+          <div class="panel-heading">
+            <span class="step-number">05</span>
+            <div><h2>Additional notes</h2><p>Anything else that will help shape the project?</p></div>
+          </div>
+          <div class="field">
+            <label for="notes">Project brief or extra details</label>
+            <textarea id="notes" name="notes" rows="4" placeholder="Goals, audience, references, deliverables, timeline..."></textarea>
+          </div>
+        </section>
+      </section>
+
+      <aside class="summary-wrap reveal" aria-label="Package and order summary">
+        <div class="summary-card">
+          <div class="summary-top">
+            <h2>Project summary</h2>
+            <span class="secure-label">Your selection</span>
+          </div>
+
+          <h3 style="margin:0 0 12px;font-size:12px;color:#cbd2d2;letter-spacing:.04em">Choose a package</h3>
+          <div class="package-list">
+            <button type="button" data-package="Starter" data-price="55" class="price-option" aria-pressed="false">
+              <span class="package-name">Starter<small>Essential brand foundation</small></span><span class="package-price">$55</span>
+            </button>
+            <button type="button" data-package="Standard" data-price="120" class="price-option" aria-pressed="false">
+              <span class="package-name">Standard<small>More room to develop</small></span><span class="package-price">$120</span>
+            </button>
+            <button type="button" data-package="Premium" data-price="250" class="price-option" aria-pressed="true">
+              <span class="package-name">Premium<small>Comprehensive brand direction</small></span><span class="package-price">$250</span>
+            </button>
+          </div>
+
+          <div class="summary-divider"></div>
+          <div class="summary-lines">
+            <div class="summary-line"><span>Package</span><strong id="summaryPackage">Premium</strong></div>
+            <div class="summary-line"><span>Brand</span><strong id="summaryBrand">Not provided</strong></div>
+            <div class="summary-line"><span>Industry</span><strong id="summaryIndustry">Not provided</strong></div>
+            <div class="summary-line"><span>Style</span><strong id="summaryStyle">Minimal</strong></div>
+          </div>
+          <div class="summary-divider"></div>
+          <div class="total-line"><span>Package price</span><strong class="total-price" id="totalPrice">$250</strong></div>
+          <button type="button" class="submit-button" onclick="goCheckout()">Continue <span aria-hidden="true">↗</span></button>
+          <p class="summary-note">Your selections are a project brief preview. Checkout or form submission is not connected yet.</p>
         </div>
-      </div>
-      <h3 class="text-lg font-semibold mb-4">Order Summary</h3>
+      </aside>
+    </div>
 
-      <ul class="space-y-3 text-sm text-neutral-300">
-        <li class="flex justify-between"><span>Logo Design</span><span>✔</span></li>
-        <li class="flex justify-between"><span>Brand Identity</span><span>✔</span></li>
-        <li class="flex justify-between"><span>Social Media Kit</span><span>✔</span></li>
-        <li class="flex justify-between"><span>Source Files</span><span>✔</span></li>
-        <li class="flex justify-between"><span>Priority Support</span><span>✔</span></li>
-      </ul>
-
-      <div class="border-t border-neutral-800 my-6"></div>
-
-      <div class="flex justify-between text-base mb-4">
-        <span>Total</span>
-        <span id="totalPrice" class="font-semibold">$250</span>
-      </div>
-
-      <button onclick="goCheckout()" class="w-full bg-white text-black py-3 rounded-xl font-semibold hover:opacity-90 transition">
-        Continue to Checkout
-      </button>
-    </aside>
-
+    <footer class="site-footer">
+      <span>© <span id="year"></span> ZakyK. Design meets development.</span>
+      <a href="/">Back to main website <span aria-hidden="true">↗</span></a>
+    </footer>
   </main>
 
   <script>
-    document.querySelectorAll('.option').forEach(btn => {
-      btn.classList.add('bg-neutral-800','rounded-xl','py-2','text-sm');
-      btn.onclick = () => {
-        document.querySelectorAll('.option').forEach(b => b.classList.remove('ring','ring-white'));
-        btn.classList.add('ring','ring-white');
-      };
-    });
+    (() => {
+      const packageButtons = document.querySelectorAll('.price-option');
+      const styleButtons = document.querySelectorAll('.choice');
+      const brandInput = document.getElementById('brandName');
+      const industryInput = document.getElementById('industry');
+      let selectedPackage = 'Premium';
+      let selectedPrice = 250;
+      let selectedStyle = 'Minimal';
 
-    function goCheckout() {
-      alert('Package selected. Redirecting to checkout…');
-    }
-
-    document.querySelectorAll('.price-option').forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll('.price-option').forEach(b => b.classList.remove('ring','ring-white'));
-        btn.classList.add('ring','ring-white');
-        document.getElementById('totalPrice').innerText = '$' + btn.dataset.price;
+      const updateText = (id, value) => {
+        document.getElementById(id).textContent = value.trim() || 'Not provided';
       };
-    });
+
+      packageButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          packageButtons.forEach((item) => item.setAttribute('aria-pressed', 'false'));
+          button.setAttribute('aria-pressed', 'true');
+          selectedPackage = button.dataset.package;
+          selectedPrice = Number(button.dataset.price);
+          document.getElementById('summaryPackage').textContent = selectedPackage;
+          document.getElementById('totalPrice').textContent = '$' + selectedPrice;
+        });
+      });
+
+      styleButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          styleButtons.forEach((item) => item.setAttribute('aria-pressed', 'false'));
+          button.setAttribute('aria-pressed', 'true');
+          selectedStyle = button.textContent.trim();
+          document.getElementById('summaryStyle').textContent = selectedStyle;
+        });
+      });
+
+      brandInput.addEventListener('input', () => updateText('summaryBrand', brandInput.value));
+      industryInput.addEventListener('input', () => updateText('summaryIndustry', industryInput.value));
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      window.goCheckout = () => {
+        alert('Your project selections are ready to review. The checkout connection has not been configured yet.');
+      };
+
+      const revealItems = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const observer = new IntersectionObserver((entries, activeObserver) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              activeObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+        revealItems.forEach((item, index) => {
+          item.style.transitionDelay = Math.min(index % 3, 2) * 70 + 'ms';
+          observer.observe(item);
+        });
+      } else {
+        revealItems.forEach((item) => item.classList.add('is-visible'));
+      }
+    })();
   </script>
-
 </body>
 </html>
