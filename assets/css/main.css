@@ -57,6 +57,20 @@
   scroll-behavior: smooth;
 }
 
+/* Keep scroll reveals fluid while respecting reduced-motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+
+  [data-aos],
+  [data-aos] * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
 /*--------------------------------------------------------------
 # General Styling & Shared Classes
 --------------------------------------------------------------*/
