@@ -3178,3 +3178,43 @@ section,
   }
   .header .btn-get-started i { font-size: 13px; }
 }
+
+
+/* Mobile header alignment: keep GET STARTED on the right */
+@media (max-width: 1199px) {
+  .header .container {
+    display: flex;
+    align-items: center;
+  }
+
+  .header .logo {
+    order: 1;
+    margin-right: auto !important;
+  }
+
+  .header .navmenu {
+    order: 2;
+    margin-left: 0;
+  }
+
+  .header .header-cta {
+    order: 3;
+    display: flex;
+    margin: 0 0 0 12px;
+    flex: 0 0 auto;
+  }
+}
+
+@media (max-width: 575px) {
+  .header .header-cta {
+    margin-left: 8px;
+  }
+
+  .header .btn-get-started {
+    min-height: 38px;
+    padding: 0 10px;
+    gap: 5px;
+    font-size: 9px;
+    letter-spacing: .4px;
+  }
+}
