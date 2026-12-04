@@ -3239,3 +3239,31 @@ section,
     transform: none !important;
   }
 }
+
+
+/* Immediate visibility fix for Pricing and Contact */
+#pricing,
+#contact {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+#pricing *,
+#contact * {
+  visibility: visible;
+}
+
+#pricing [data-aos],
+#contact [data-aos] {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+#pricing .pricing-card,
+#contact .contact-info-panel,
+#contact .form-container {
+  opacity: 1 !important;
+  transform: none !important;
+  will-change: auto;
+}
