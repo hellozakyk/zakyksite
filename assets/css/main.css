@@ -3113,3 +3113,68 @@ section,
   .contact .info-card { padding: 15px; }
   .contact .form-container .form-floating .form-control { min-height: 60px; }
 }
+
+
+/* Professional profile buttons below the Contact heading */
+.contact .contact-profile-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 28px auto 0;
+}
+.contact .contact-profile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 158px;
+  padding: 12px 16px;
+  color: var(--heading-color);
+  background: var(--surface-color);
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 86%);
+  border-radius: 12px;
+  text-align: left;
+  transition: transform .25s ease, border-color .25s ease, background .25s ease, box-shadow .25s ease;
+}
+.contact .contact-profile-link:hover {
+  color: var(--heading-color);
+  background: color-mix(in srgb, var(--accent-color), var(--surface-color) 90%);
+  border-color: var(--accent-color);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--accent-color), transparent 86%);
+  transform: translateY(-3px);
+}
+.contact .contact-profile-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  color: var(--contrast-color);
+  background: var(--accent-color);
+  font-size: 18px;
+}
+.contact .contact-profile-icon.upwork-mark {
+  font-size: 22px;
+  font-weight: 800;
+  font-style: italic;
+}
+.contact .contact-profile-label {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 600;
+}
+.contact .contact-profile-link > .bi-arrow-up-right {
+  color: color-mix(in srgb, var(--default-color), transparent 35%);
+  font-size: 13px;
+  transition: transform .25s ease;
+}
+.contact .contact-profile-link:hover > .bi-arrow-up-right {
+  color: var(--accent-color);
+  transform: translate(2px, -2px);
+}
+@media (max-width: 575px) {
+  .contact .contact-profile-links { gap: 10px; margin-top: 22px; }
+  .contact .contact-profile-link { min-width: min(100%, 145px); padding: 10px 12px; }
+}
