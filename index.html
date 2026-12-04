@@ -93,6 +93,54 @@
 
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
+  <style>
+    .profile-links {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 820px;
+      margin: 28px auto 0;
+    }
+    .profile-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 76px;
+      padding: 13px 15px;
+      text-align: left;
+      color: var(--default-color);
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 12px;
+      transition: transform .25s ease, border-color .25s ease, background .25s ease;
+    }
+    .profile-link:hover {
+      color: var(--heading-color);
+      background: rgba(0,136,112,.13);
+      border-color: var(--accent-color);
+      transform: translateY(-4px);
+    }
+    .profile-link-mark {
+      display: grid;
+      place-items: center;
+      flex: 0 0 38px;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      color: #fff;
+      background: rgba(0,136,112,.18);
+      font-size: 19px;
+    }
+    .profile-upwork { font-weight: 800; font-size: 24px; font-style: italic; }
+    .profile-link-copy { display: flex; flex: 1; flex-direction: column; gap: 3px; }
+    .profile-link-copy strong { color: #fff; font-size: 14px; font-weight: 600; }
+    .profile-link-copy small { color: rgba(255,255,255,.58); font-size: 11px; line-height: 1.35; }
+    .profile-link > .bi-arrow-up-right { color: rgba(255,255,255,.55); font-size: 14px; }
+    @media (max-width: 767px) {
+      .profile-links { grid-template-columns: 1fr; max-width: 440px; margin-top: 22px; }
+      .profile-link { min-height: 68px; }
+    }
+  </style>
 </head>
 
 <body class="index-page">
@@ -147,6 +195,24 @@
                 <a href="https://youtu.be/7eQo3B1Xtsk?si=Lq3pT6Xui1n4qL7Y" class="btn btn-outline glightbox">
                   <i class="bi bi-play-circle"></i>
                   Play Video
+                </a>
+              </div>
+
+              <div class="profile-links" data-aos="fade-up" data-aos-delay="350" aria-label="Professional profiles">
+                <a class="profile-link" href="https://www.upwork.com/freelancers/~0135365ac3c104690b?mp_source=share" target="_blank" rel="noopener noreferrer">
+                  <span class="profile-link-mark profile-upwork">u</span>
+                  <span class="profile-link-copy"><strong>Upwork</strong><small>Hire me for your next project</small></span>
+                  <i class="bi bi-arrow-up-right"></i>
+                </a>
+                <a class="profile-link" href="https://www.linkedin.com/in/zakyk9/" target="_blank" rel="noopener noreferrer">
+                  <span class="profile-link-mark"><i class="bi bi-linkedin"></i></span>
+                  <span class="profile-link-copy"><strong>LinkedIn</strong><small>Connect professionally</small></span>
+                  <i class="bi bi-arrow-up-right"></i>
+                </a>
+                <a class="profile-link" href="https://dribbble.com/ZakyK" target="_blank" rel="noopener noreferrer">
+                  <span class="profile-link-mark"><i class="bi bi-dribbble"></i></span>
+                  <span class="profile-link-copy"><strong>Dribbble</strong><small>Explore my design shots</small></span>
+                  <i class="bi bi-arrow-up-right"></i>
                 </a>
               </div>
             </div>
