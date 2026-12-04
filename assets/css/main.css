@@ -3223,7 +3223,7 @@ section,
 /* Smoother reveal for Pricing and Contact sections */
 #pricing [data-aos],
 #contact [data-aos] {
-  transition-duration: 420ms !important;
+  transition-duration: 700ms !important;
 }
 
 #pricing .pricing-card,
@@ -3241,57 +3241,3 @@ section,
 }
 
 
-/* Immediate visibility fix for Pricing and Contact */
-#pricing,
-#contact {
-  opacity: 1 !important;
-  visibility: visible !important;
-}
-
-#pricing *,
-#contact * {
-  visibility: visible;
-}
-
-#pricing [data-aos],
-#contact [data-aos] {
-  opacity: 1 !important;
-  transform: none !important;
-  transition: none !important;
-}
-
-#pricing .pricing-card,
-#contact .contact-info-panel,
-#contact .form-container {
-  opacity: 1 !important;
-  transform: none !important;
-  will-change: auto;
-}
-
-
-/* Progressive staggered reveal */
-.reveal-ready .reveal-item {
-  opacity: 0;
-  transform: translate3d(0, 24px, 0);
-  transition:
-    opacity 680ms cubic-bezier(.22, 1, .36, 1),
-    transform 680ms cubic-bezier(.22, 1, .36, 1);
-  transition-delay: var(--reveal-delay, 0ms);
-  will-change: opacity, transform;
-}
-
-.reveal-ready .reveal-item.reveal-visible {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .reveal-ready .reveal-item,
-  .reveal-ready .reveal-item.reveal-visible {
-    opacity: 1;
-    transform: none;
-    transition: none;
-    transition-delay: 0ms;
-    will-change: auto;
-  }
-}
