@@ -3132,3 +3132,35 @@ section,
   .contact .contact-profile-links { gap: 10px; margin-top: 20px; }
   .contact .contact-profile-link { min-width: min(100%, 145px); padding: 10px 12px; }
 }
+
+
+/* Fix excessive whitespace between FAQ and Contact */
+#faq.faq.section {
+  min-height: 0;
+  padding-top: 28px;
+  padding-bottom: 18px;
+}
+
+#faq.faq .container {
+  min-height: 0;
+  padding-bottom: 0;
+}
+
+#faq.faq .faq-wrapper {
+  margin-bottom: 0;
+}
+
+#contact.contact.section {
+  padding-top: 32px;
+}
+
+@media (max-width: 768px) {
+  #faq.faq.section {
+    padding-top: 20px;
+    padding-bottom: 12px;
+  }
+
+  #contact.contact.section {
+    padding-top: 24px;
+  }
+}
