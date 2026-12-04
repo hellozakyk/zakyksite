@@ -109,17 +109,32 @@
     .summary-top h2 { margin: 0; font-size: 17px; letter-spacing: -.03em; }
     .secure-label { color: #83cdbd; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
     .package-list { display: grid; gap: 9px; margin-bottom: 22px; }
+    .pricing-heading { margin: 0 0 13px; }
+    .pricing-kicker { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; color: #75cbb9; font-size: 9px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .pricing-kicker::before { content: ""; width: 16px; height: 1px; background: var(--accent-bright); }
+    .pricing-heading h3 { margin: 0 0 5px; color: #f3f7f6; font-size: 17px; letter-spacing: -.035em; }
+    .pricing-heading p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .package-list { display: grid; gap: 10px; margin: 0 0 21px; }
     .price-option {
-      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 14px 15px; border: 1px solid var(--border); border-radius: 12px;
-      background: rgba(255,255,255,.025); color: #d6dddd; text-align: left;
-      transition: border-color .25s var(--ease), background .25s var(--ease), transform .25s var(--ease);
+      position: relative; width: 100%; min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 15px; overflow: hidden; border: 1px solid var(--border); border-radius: 14px;
+      background: linear-gradient(115deg, rgba(255,255,255,.045), rgba(255,255,255,.018)); color: #d6dddd; text-align: left;
+      transition: border-color .28s var(--ease), background .28s var(--ease), transform .28s var(--ease), box-shadow .28s var(--ease);
     }
-    .price-option:hover { transform: translateY(-1px); border-color: var(--border-strong); }
-    .price-option[aria-pressed="true"] { border-color: var(--accent-bright); background: var(--accent-soft); }
-    .package-name { display: grid; gap: 2px; font-size: 13px; font-weight: 700; }
-    .package-name small { color: var(--muted); font-size: 10px; font-weight: 400; }
-    .package-price { font-family: Montserrat, sans-serif; font-size: 15px; font-weight: 700; }
+    .price-option::after { content: ""; position: absolute; right: 15px; bottom: 0; width: 54px; height: 2px; border-radius: 2px 2px 0 0; background: transparent; transition: background .28s var(--ease), width .28s var(--ease); }
+    .price-option:hover { transform: translateY(-2px); border-color: rgba(255,255,255,.24); background: rgba(255,255,255,.055); }
+    .price-option[aria-pressed="true"] { border-color: var(--accent-bright); background: linear-gradient(110deg, rgba(0,168,138,.18), rgba(0,136,112,.055)); box-shadow: 0 8px 24px rgba(0,136,112,.09), inset 0 0 0 1px rgba(0,168,138,.12); }
+    .price-option[aria-pressed="true"]::after { width: 74px; background: var(--accent-bright); }
+    .price-option.featured { border-color: rgba(0,168,138,.3); }
+    .package-copy { display: grid; gap: 5px; min-width: 0; }
+    .package-name { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; font-size: 13px; font-weight: 800; letter-spacing: -.015em; }
+    .package-name small { padding: 3px 6px; border: 1px solid rgba(117,203,185,.2); border-radius: 5px; background: rgba(0,136,112,.1); color: #85d6c5; font-size: 8px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .package-description { color: var(--muted); font-size: 10px; line-height: 1.45; }
+    .package-price-wrap { display: grid; justify-items: end; flex: 0 0 auto; gap: 1px; }
+    .package-price { color: #f5f8f7; font-family: Montserrat, sans-serif; font-size: 19px; font-weight: 800; letter-spacing: -.045em; }
+    .package-price-note { color: #879191; font-size: 8px; letter-spacing: .08em; text-transform: uppercase; }
+    .package-selection-hint { margin: -8px 0 18px; color: #879191; font-size: 10px; line-height: 1.5; }
+    .package-selection-hint strong { color: #8ce0d0; font-weight: 700; }
     .summary-divider { height: 1px; margin: 20px 0; background: var(--border); }
     .summary-lines { display: grid; gap: 13px; }
     .summary-line { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; color: var(--muted); font-size: 12px; }
@@ -245,12 +260,27 @@
       <aside class="summary-wrap reveal" aria-label="Live project summary"><div class="summary-card">
         <div class="summary-top"><h2>Project overview</h2><span class="secure-label">Live summary</span></div>
         <div class="progress-wrap"><div class="progress-meta"><span>Brief completion</span><strong id="progressPercent">0%</strong></div><div class="progress-track"><span id="progressBar"></span></div></div>
-        <h3 class="summary-section-title">Selected package</h3>
-        <div class="package-list">
-          <button type="button" data-package="Starter" data-price="55" class="price-option" aria-pressed="false"><span class="package-name">Starter<small>Essential brand foundation</small></span><span class="package-price">$55</span></button>
-          <button type="button" data-package="Standard" data-price="120" class="price-option" aria-pressed="false"><span class="package-name">Standard<small>More room to develop</small></span><span class="package-price">$120</span></button>
-          <button type="button" data-package="Premium" data-price="250" class="price-option" aria-pressed="true"><span class="package-name">Premium<small>Comprehensive brand direction</small></span><span class="package-price">$250</span></button>
-        </div><div class="summary-divider"></div>
+        <div class="pricing-heading">
+          <span class="pricing-kicker">Flexible starting points</span>
+          <h3>Choose your package</h3>
+          <p>Pick the starting point that feels right for your project.</p>
+        </div>
+        <div class="package-list" role="group" aria-label="Choose a pricing package">
+          <button type="button" data-package="Starter" data-price="55" class="price-option" aria-pressed="false">
+            <span class="package-copy"><span class="package-name">Starter</span><span class="package-description">Essential brand foundation</span></span>
+            <span class="package-price-wrap"><span class="package-price">$55</span><span class="package-price-note">Starting at</span></span>
+          </button>
+          <button type="button" data-package="Standard" data-price="120" class="price-option" aria-pressed="false">
+            <span class="package-copy"><span class="package-name">Standard <small>Balanced scope</small></span><span class="package-description">More room to develop your idea</span></span>
+            <span class="package-price-wrap"><span class="package-price">$120</span><span class="package-price-note">Starting at</span></span>
+          </button>
+          <button type="button" data-package="Premium" data-price="250" class="price-option featured" aria-pressed="true">
+            <span class="package-copy"><span class="package-name">Premium <small>Extended scope</small></span><span class="package-description">Comprehensive brand direction</span></span>
+            <span class="package-price-wrap"><span class="package-price">$250</span><span class="package-price-note">Starting at</span></span>
+          </button>
+        </div>
+        <p class="package-selection-hint">Selected package updates your <strong>project overview</strong> automatically.</p>
+        <div class="summary-divider"></div>
         <div class="summary-lines">
           <div class="summary-line"><span>Contact</span><strong id="summaryContact">Not provided</strong></div><div class="summary-line"><span>Brand</span><strong id="summaryBrand">Not provided</strong></div><div class="summary-line"><span>Industry</span><strong id="summaryIndustry">Not provided</strong></div><div class="summary-line"><span>Services</span><strong id="summaryServices">Brand identity</strong></div><div class="summary-line"><span>Style</span><strong id="summaryStyle">Minimal</strong></div><div class="summary-line"><span>Budget</span><strong id="summaryBudget">$100–$300</strong></div><div class="summary-line"><span>Timeline</span><strong id="summaryTimeline">Flexible / discuss together</strong></div>
         </div><div class="summary-divider"></div><div class="total-line"><span>Indicative package</span><strong class="total-price" id="totalPrice">$250</strong></div><p class="summary-note">Package price is an initial reference only. Final scope and quote will be confirmed after discussion.</p>
