@@ -3218,3 +3218,24 @@ section,
     letter-spacing: .4px;
   }
 }
+
+
+/* Smoother reveal for Pricing and Contact sections */
+#pricing [data-aos],
+#contact [data-aos] {
+  transition-duration: 420ms !important;
+}
+
+#pricing .pricing-card,
+#contact .contact-info-panel,
+#contact .form-container {
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #pricing [data-aos],
+  #contact [data-aos] {
+    transition-duration: 0.01ms !important;
+    transform: none !important;
+  }
+}
