@@ -1075,103 +1075,56 @@
         <p>Have a project in mind? Let’s create something meaningful together.</p>
       </div><!-- End Section Title -->
 
-      <div class="container" data-aos="fade-up" data-aos-delay="60">
+      <div class="container contact-form-container" data-aos="fade-up" data-aos-delay="60">
         <div class="contact-wrapper">
-          <div class="contact-info-panel" data-aos="fade-right" data-aos-delay="80">
-            <div class="contact-info-header">
-              <h3>Contact Information</h3>
-              <p>Let's make something great together!</p>
-            </div>
-
-            <div class="contact-info-cards">
-              <div class="info-card">
-                <div class="icon-container">
-                  <i class="bi bi-pin-map-fill"></i>
-                </div>
-                <div class="card-content">
-                  <h4>Our Location</h4>
-                  <p>Central Java, Indonesia</p>
-                </div>
-              </div>
-
-              <div class="info-card">
-                <div class="icon-container">
-                  <i class="bi bi-envelope-open"></i>
-                </div>
-                <div class="card-content">
-                  <h4>Email Us</h4>
-                  <p>zaki4588@gmail.com</p>
-                </div>
-              </div>
-
-              <div class="info-card">
-                <div class="icon-container">
-                  <i class="bi bi-telephone-fill"></i>
-                </div>
-                <div class="card-content">
-                  <h4>Whatsapp</h4>
-                  <p>+62 85647110370</p>
-                </div>
-              </div>
-
-              <div class="info-card">
-                <div class="icon-container">
-                  <i class="bi bi-clock-history"></i>
-                </div>
-                <div class="card-content">
-                  <h4>Working Hours</h4>
-                  <p>Monday-Saturday: 08AM - 23PM</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="social-links-panel">
-              <h5>Follow Us</h5>
-              <div class="social-icons">
-                <a href="https://www.facebook.com/zakyk.09" target="_blank"><i class="bi bi-facebook"></i></a>
-                <a href="https://www.instagram.com/zakyk09/" target="_blank"><i class="bi bi-instagram"></i></a>
-                <a href="https://www.linkedin.com/in/zakyk9/" target="_blank"><i class="bi bi-linkedin"></i></a>
-                <a href="https://www.youtube.com/@ZakyK9" target="_blank"><i class="bi bi-youtube"></i></a>
-              </div>
-            </div>
-          </div>
-
-            <div class="form-container" data-aos="fade-left" data-aos-delay="120">
+          <div class="form-container" data-aos="fade-up" data-aos-delay="80">
+            <div class="contact-form-heading">
+              <span class="contact-form-eyebrow">LET'S TALK</span>
               <h3>Send Us a Message</h3>
-              <p>We understand that success is just about delivering a product- but about building relationships and making a meaningful impact of client.</p>
-
-              <form action="forms/contact.php" method="post" class="php-email-form">
-                <div class="form-floating mb-3">
-                  <input type="text" class="form-control" id="nameInput" name="name" placeholder="Full Name" required="">
-                  <label for="nameInput">Full Name</label>
-                </div>
-
-                <div class="form-floating mb-3">
-                  <input type="email" class="form-control" id="emailInput" name="email" placeholder="Email Address" required="">
-                  <label for="emailInput">Email Address</label>
-                </div>
-
-                <div class="form-floating mb-3">
-                  <input type="text" class="form-control" id="subjectInput" name="subject" placeholder="Subject" required="">
-                  <label for="subjectInput">Subject</label>
-                </div>
-
-                <div class="form-floating mb-3">
-                  <textarea class="form-control" id="messageInput" name="message" rows="5" placeholder="Your Message" style="height: 150px" required=""></textarea>
-                  <label for="messageInput">Your Message</label>
-                </div>
-
-                <div class="my-3">
-                  <div class="loading">Loading</div>
-                  <div class="error-message"></div>
-                  <div class="sent-message">Your message has been sent. Thank you!</div>
-                </div>
-
-                <div class="d-grid">
-                  <button type="submit" class="btn-submit">Send Message <i class="bi bi-send-fill ms-2"></i></button>
-                </div>
-              </form>
+              <p>Tell me a little about your project, goals, or ideas. I’ll get back to you as soon as possible.</p>
             </div>
+
+            <form action="forms/contact.php" method="post" class="php-email-form">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <div class="form-floating">
+                    <input type="text" class="form-control" id="nameInput" name="name" placeholder="Full Name" required="">
+                    <label for="nameInput">Full Name</label>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="form-floating">
+                    <input type="email" class="form-control" id="emailInput" name="email" placeholder="Email Address" required="">
+                    <label for="emailInput">Email Address</label>
+                  </div>
+                </div>
+
+                <div class="col-12">
+                  <div class="form-floating">
+                    <input type="text" class="form-control" id="subjectInput" name="subject" placeholder="Subject" required="">
+                    <label for="subjectInput">Subject</label>
+                  </div>
+                </div>
+
+                <div class="col-12">
+                  <div class="form-floating">
+                    <textarea class="form-control" id="messageInput" name="message" rows="5" placeholder="Your Message" style="height: 180px" required=""></textarea>
+                    <label for="messageInput">Your Message</label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="my-3">
+                <div class="loading">Loading</div>
+                <div class="error-message"></div>
+                <div class="sent-message">Your message has been sent. Thank you!</div>
+              </div>
+
+              <div class="d-grid d-sm-flex justify-content-sm-end">
+                <button type="submit" class="btn-submit">Send Message <i class="bi bi-send-fill ms-2"></i></button>
+              </div>
+            </form>
           </div>
         </div>
       </div>
