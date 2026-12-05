@@ -169,6 +169,17 @@ h6 {
   line-height: 1;
 }
 
+/* Restore the stronger brand wordmark scale in the header */
+.header .logo .sitename {
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.header .logo .sitename strong {
+  font-weight: 700;
+}
+
 .header .logo img {
   max-height: 36px;
   margin-right: 8px;
