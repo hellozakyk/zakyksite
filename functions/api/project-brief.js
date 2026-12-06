@@ -18,11 +18,11 @@ function toBase64(value) {
 }
 
 function toBase64Url(value) {
-  return toBase64(value).replace(/\\+/g, "-").replace(/\\//g, "_").replace(/=+$/g, "");
+  return toBase64(value).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
 }
 
 function safeHeader(value) {
-  return String(value || "").replace(/[\\r\\n]/g, " ").trim();
+  return String(value || "").replace(/[\r\n]/g, " ").trim();
 }
 
 async function getAccessToken(env) {
@@ -97,7 +97,7 @@ export async function onRequestPost({ request, env }) {
   if (clientName.length > 120 || brandName.length > 160 || clientEmail.length > 254 || brief.length > 12000) {
     return json({ error: "One or more fields exceed the allowed length." }, 400);
   }
-  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(clientEmail)) {
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clientEmail)) {
     return json({ error: "Please provide a valid email address." }, 400);
   }
 
@@ -122,7 +122,7 @@ export async function onRequestPost({ request, env }) {
     "Content-Transfer-Encoding: base64",
     "",
     toBase64(brief)
-  ].join("\\r\\n");
+  ].join("\r\n");
 
   try {
     const gmailResponse = await fetch("https://gmail.googleapis.com/gmail/v1/users/me/messages/send", {
