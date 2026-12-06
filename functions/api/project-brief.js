@@ -18,31 +18,50 @@ function toBase64(value) {
 }
 
 function toBase64Url(value) {
-  return toBase64(value).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+  return toBase64(value).replace(/\\+/g, "-").replace(/\\//g, "_").replace(/=+$/g, "");
 }
 
 function safeHeader(value) {
-  return String(value || "").replace(/[\r\n]/g, " ").trim();
+  return String(value || "").replace(/[\\r\\n]/g, " ").trim();
 }
 
 async function getAccessToken(env) {
   const required = ["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "GOOGLE_REFRESH_TOKEN"];
-  for (const key of required) {
-    if (!env[key]) throw new Error("Server email configuration is incomplete.");
+  const missing = required.filter((key) => !env[key] || !String(env[key]).trim());
+  if (missing.length) {
+    console.error("[project-brief] OAuth configuration missing:", missing.join(", "));
+    throw new Error("oauth_config_missing");
   }
-  const tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
-    method: "POST",
-    headers: { "content-type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({
-      client_id: env.GOOGLE_CLIENT_ID,
-      client_secret: env.GOOGLE_CLIENT_SECRET,
-      refresh_token: env.GOOGLE_REFRESH_TOKEN,
-      grant_type: "refresh_token"
-    })
-  });
-  const tokenData = await tokenResponse.json();
+
+  let tokenResponse;
+  try {
+    tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
+      method: "POST",
+      headers: { "content-type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        client_id: env.GOOGLE_CLIENT_ID,
+        client_secret: env.GOOGLE_CLIENT_SECRET,
+        refresh_token: env.GOOGLE_REFRESH_TOKEN,
+        grant_type: "refresh_token"
+      })
+    });
+  } catch (error) {
+    console.error("[project-brief] OAuth network request failed:", error?.name || "UnknownError");
+    throw new Error("oauth_network_error");
+  }
+
+  let tokenData = {};
+  try {
+    tokenData = await tokenResponse.json();
+  } catch {
+    console.error("[project-brief] OAuth returned a non-JSON response; HTTP", tokenResponse.status);
+    throw new Error("oauth_invalid_response");
+  }
+
   if (!tokenResponse.ok || !tokenData.access_token) {
-    throw new Error("Google authorization could not be refreshed.");
+    const oauthCode = String(tokenData.error || "unknown").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 60);
+    console.error("[project-brief] OAuth token refresh rejected; HTTP", tokenResponse.status, "code:", oauthCode);
+    throw new Error("oauth_" + (oauthCode || "unknown"));
   }
   return tokenData.access_token;
 }
@@ -63,6 +82,9 @@ export async function onRequestPost({ request, env }) {
   } catch {
     return json({ error: "Invalid request body." }, 400);
   }
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+    return json({ error: "Invalid request data." }, 400);
+  }
 
   const clientName = safeHeader(payload.clientName);
   const clientEmail = safeHeader(payload.clientEmail).toLowerCase();
@@ -75,25 +97,34 @@ export async function onRequestPost({ request, env }) {
   if (clientName.length > 120 || brandName.length > 160 || clientEmail.length > 254 || brief.length > 12000) {
     return json({ error: "One or more fields exceed the allowed length." }, 400);
   }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clientEmail)) {
+  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(clientEmail)) {
     return json({ error: "Please provide a valid email address." }, 400);
   }
 
+  let accessToken;
   try {
-    const accessToken = await getAccessToken(env);
-    const subject = "New Project Inquiry - " + brandName;
-    const message = [
-      "To: " + OWNER_EMAIL,
-      "Cc: " + clientEmail,
-      "From: " + OWNER_EMAIL,
-      "Subject: " + subject,
-      "MIME-Version: 1.0",
-      'Content-Type: text/plain; charset="UTF-8"',
-      "Content-Transfer-Encoding: base64",
-      "",
-      toBase64(brief)
-    ].join("\r\n");
+    accessToken = await getAccessToken(env);
+  } catch (error) {
+    const diagnostic = error instanceof Error ? error.message : "oauth_unknown";
+    return json({
+      error: "Gmail authorization check failed (" + diagnostic + "). No email was sent. Check the Preview OAuth settings."
+    }, 503);
+  }
 
+  const subject = "New Project Inquiry - " + brandName;
+  const message = [
+    "To: " + OWNER_EMAIL,
+    "Cc: " + clientEmail,
+    "From: " + OWNER_EMAIL,
+    "Subject: " + subject,
+    "MIME-Version: 1.0",
+    'Content-Type: text/plain; charset="UTF-8"',
+    "Content-Transfer-Encoding: base64",
+    "",
+    toBase64(brief)
+  ].join("\\r\\n");
+
+  try {
     const gmailResponse = await fetch("https://gmail.googleapis.com/gmail/v1/users/me/messages/send", {
       method: "POST",
       headers: { authorization: "Bearer " + accessToken, "content-type": "application/json" },
@@ -101,10 +132,16 @@ export async function onRequestPost({ request, env }) {
     });
     const gmailData = await gmailResponse.json().catch(() => ({}));
     if (!gmailResponse.ok) {
-      return json({ error: "Email delivery failed. Please try again later." }, 502);
+      const apiStatus = String(gmailData.error?.status || "unknown").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 60);
+      const apiCode = Number(gmailData.error?.code || gmailResponse.status);
+      console.error("[project-brief] Gmail API rejected send; HTTP", gmailResponse.status, "status:", apiStatus, "code:", apiCode);
+      return json({
+        error: "Gmail API rejected the message (HTTP " + gmailResponse.status + ", " + apiStatus + "). No successful delivery was confirmed."
+      }, 502);
     }
     return json({ ok: true, messageId: gmailData.id || null });
-  } catch {
-    return json({ error: "Email service is not configured or authorization is unavailable." }, 503);
+  } catch (error) {
+    console.error("[project-brief] Gmail API request failed:", error?.name || "UnknownError");
+    return json({ error: "Could not reach Gmail API. No successful delivery was confirmed." }, 502);
   }
 }
