@@ -275,7 +275,7 @@
         </div></section>
         <section class="panel reveal"><div class="panel-heading"><span class="step-number">07</span><div><h2>Additional notes</h2><p>Share context, constraints, or success criteria.</p></div></div><div class="field"><label for="notes">Project notes</label><textarea id="notes" name="notes" rows="4" placeholder="Project goals, challenges, competitors, special requirements..."></textarea></div></section>
         <section class="panel reveal" id="previewPanel" hidden><div class="panel-heading"><span class="step-number">✓</span><div><h2>Your project brief</h2><p>Review and copy this brief to include in your inquiry.</p></div></div><textarea id="briefOutput" class="brief-output" rows="15" readonly aria-label="Generated project brief"></textarea><button type="button" class="submit-button copy-button" id="copyBrief">Copy project brief</button><p class="helper-text" id="copyStatus" role="status" aria-live="polite"></p></section>
-        <div class="form-actions reveal"><p class="form-disclaimer">Fields marked * are required. Your answers stay in this page until you copy the brief. Nothing is submitted automatically. <a href="/privacy-policy">Privacy Policy</a> · <a href="/terms">Terms of Service</a>.</p><button class="submit-button" type="submit">Generate project brief <span aria-hidden="true">↗</span></button></div>
+        <div class="form-actions reveal"><p class="form-disclaimer">Fields marked * are required. When you submit this form, your project brief is emailed to ZakyK and a copy is sent to your email address. <a href="/privacy-policy">Privacy Policy</a> · <a href="/terms">Terms of Service</a>.</p><button class="submit-button" type="submit">Send project inquiry <span aria-hidden="true">↗</span></button></div>
       </form>
 
       <aside class="summary-wrap reveal" aria-label="Live project summary"><div class="summary-card">
@@ -355,11 +355,27 @@
         'BUDGET & TIMELINE','Package: '+state.package+' ($'+state.price+')','Budget: '+state.budget,'Timeline: '+val('timeline'),'Start date: '+(val('startDate')||'-'),'',
         'ADDITIONAL NOTES',val('notes')||'-'].join('\n');
       };
-      form.addEventListener('submit',e=>{
+      form.addEventListener('submit',async e=>{
         e.preventDefault();
         if(!form.checkValidity()){form.reportValidity();const bad=form.querySelector(':invalid');bad?.scrollIntoView({behavior:'smooth',block:'center'});bad?.focus({preventScroll:true});return;}
-        document.getElementById('briefOutput').value=brief();const panel=document.getElementById('previewPanel');panel.hidden=false;panel.scrollIntoView({behavior:'smooth',block:'start'});
-        document.getElementById('copyStatus').textContent='Your project brief is ready to copy and share.';
+        const briefText=brief();
+        document.getElementById('briefOutput').value=briefText;
+        const panel=document.getElementById('previewPanel');panel.hidden=false;
+        const submitButton=form.querySelector('button[type="submit"]');
+        const status=document.getElementById('copyStatus');
+        submitButton.disabled=true;submitButton.textContent='Sending inquiry…';status.textContent='Sending your project inquiry securely.';
+        try{
+          const response=await fetch('/api/project-brief',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({brief:briefText,clientName:val('clientName'),clientEmail:val('clientEmail'),brandName:val('brandName')})});
+          const result=await response.json().catch(()=>({}));
+          if(!response.ok)throw new Error(result.error||'Unable to send your inquiry. Please try again later.');
+          status.textContent='Your project inquiry has been sent. A copy has been emailed to you.';
+          panel.scrollIntoView({behavior:'smooth',block:'start'});
+        }catch(error){
+          status.textContent=error.message||'Sending failed. Please copy the brief and contact ZakyK directly.';
+          panel.scrollIntoView({behavior:'smooth',block:'start'});
+        }finally{
+          submitButton.disabled=false;submitButton.innerHTML='Send project inquiry <span aria-hidden="true">↗</span>';
+        }
       });
       document.getElementById('copyBrief').addEventListener('click',async()=>{
         const output=document.getElementById('briefOutput');
