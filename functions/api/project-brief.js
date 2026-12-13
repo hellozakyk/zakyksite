@@ -1,5 +1,5 @@
 const OWNER_EMAIL = "zaki4588@gmail.com";
-const MAX_BODY_BYTES = 16000;
+const MAX_BODY_BYTES = 48000;
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -87,11 +87,14 @@ function makePdf(sections, brandName) {
       const labelLines = wrap(item.label, 25);
       const valueLines = wrap(item.value || "Not provided", 54);
       const rows = Math.max(labelLines.length, valueLines.length);
-      const rowHeight = Math.max(16, rows*11+7);
-      if (y-rowHeight < bottom) newPage();
-      for (let i=0;i<labelLines.length;i++) text(margin+7, y-11-i*11, labelLines[i], 8, "F2", "33413D");
-      for (let i=0;i<valueLines.length;i++) text(margin+188, y-11-i*11, valueLines[i], 8, "F1", "202827");
-      y -= rowHeight;
+      for (let i=0;i<rows;i++) {
+        if (y < bottom + 16) newPage();
+        if (i===0) text(margin+7, y-11, labelLines[0] || "", 8, "F2", "33413D");
+        else if (labelLines[i]) text(margin+7, y-11, labelLines[i], 8, "F2", "33413D");
+        if (valueLines[i]) text(margin+188, y-11, valueLines[i], 8, "F1", "202827");
+        y -= 11;
+      }
+      y -= 7;
       line(margin, y, W-margin);
     }
     y -= 10;
