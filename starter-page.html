@@ -371,7 +371,10 @@
             {title:'Services',fields:[['Selected services',selected('.multi-choice').join(', ')]]},
             {title:'Creative Direction',fields:[['Preferred visual style',state.style],['Preferred colors',val('colors')],['Colors to avoid',val('avoidColors')],['References / inspiration links',val('references')]]},
             {title:'Project Scope',fields:[['Main deliverables',val('deliverables')],['Features / pages',val('features')],['Content readiness',val('contentStatus')],['Project complexity',val('complexity')]]},
-            {title:'Budget & Timeline',fields:[['Package',state.package+' (
+            {title:'Budget & Timeline',fields:[['Package',state.package+' ($'+state.price+')'],['Estimated budget',state.budget],['Preferred timeline',val('timeline')],['Ideal start date',val('startDate')]]},
+            {title:'Additional Notes',fields:[['Project notes',val('notes')]]}
+          ].map(section=>({title:section.title,fields:section.fields.map(([label,value])=>({label,value:value||'Not provided'}))}));
+          const response=await fetch('/api/project-brief',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({brief:briefText,clientName:val('clientName'),clientEmail:val('clientEmail'),brandName:val('brandName'),report})});
           const result=await response.json().catch(()=>({}));
           if(!response.ok)throw new Error(result.error||'Unable to send your inquiry. Please try again later.');
           status.textContent='Your project inquiry has been sent. A copy has been emailed to you.';
